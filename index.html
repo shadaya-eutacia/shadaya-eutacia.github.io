@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eutacia Shadaya | Executive Engineering Portfolio</title>
+    <style>
+        /* Cyber Dark Variables */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-indigo: #818cf8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; z-index: 1000;
+        }
+        nav .logo { font-weight: bold; font-size: 1.3rem; color: var(--accent-cyan); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul a { color: var(--text-main); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        nav ul a:hover { color: var(--accent-indigo); }
+
+        /* General Section Structure */
+        section { padding: 90px 8% 40px; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2rem; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .section-desc { color: var(--text-muted); margin-bottom: 25px; font-size: 0.95rem; }
+        hr { border: 0; border-top: 1px solid var(--card-border); margin: 40px 0 20px; }
+
+        /* Hero Header Setup */
+        .hero-container { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-top: 130px; }
+        .hero-text { flex: 1; min-width: 300px; }
+        h1 { font-size: 3.5rem; background: linear-gradient(to right, var(--accent-cyan), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; margin-bottom: 10px; }
+        .greeting { font-size: 1rem; color: var(--accent-cyan); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        .subtitle { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 20px; font-weight: 500; }
+        
+        /* Contact Info Panel */
+        .contact-pill-box { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; }
+        .contact-pill { background: rgba(255,255,255,0.05); padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; color: var(--text-main); border: 1px solid var(--card-border); }
+        .contact-pill a { color: var(--accent-cyan); text-decoration: none; }
+
+        /* Career Objective Summary */
+        .summary-box { background: rgba(129, 140, 248, 0.04); border-left: 4px solid var(--accent-indigo); padding: 20px; border-radius: 0 12px 12px 0; margin-bottom: 20px; }
+
+        /* Profile Picture Ring Layout */
+        .hero-image { position: relative; display: flex; justify-content: center; align-items: center; }
+        .profile-pic-frame { width: 280px; height: 280px; border-radius: 50%; border: 3px solid var(--accent-indigo); overflow: hidden; box-shadow: 0 0 30px rgba(129, 140, 248, 0.3); }
+        .profile-pic-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Interactive Grid Blocks */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 14px; padding: 25px; transition: transform 0.2s, border-color 0.2s; }
+        .card:hover { transform: translateY(-3px); border-color: var(--accent-indigo); }
+        .card h3 { color: var(--accent-cyan); margin-bottom: 5px; font-size: 1.2rem; }
+        .card-meta { color: var(--accent-indigo); font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+        
+        /* Skills & Lists formatting */
+        .skills-wrapper { margin-bottom: 20px; }
+        .skills-title { font-size: 1rem; color: #fff; margin-bottom: 10px; font-weight: 600; }
+        .skills-flex { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-badge { background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.15); color: var(--accent-cyan); padding: 6px 14px; border-radius: 50px; font-size: 0.85rem; }
+        
+        .bullet-list { list-style: none; margin-top: 8px; }
+        .bullet-list li { position: relative; padding-left: 20px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px; }
+        .bullet-list li::before { content: "▹"; color: var(--accent-cyan); position: absolute; left: 0; }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--card-border); color: var(--text-muted); font-size: 0.85rem; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header Navigation Links -->
+    <nav>
+        <div class="logo">Eutacia Shadaya</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#credentials">Credentials</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Hero Section (Contact & Summary Built-In) -->
+    <section id="home" class="hero-container">
+        <div class="hero-text">
+            <div class="greeting" id="time-greeting">Welcome</div>
+            <h1>Eutacia Shadaya</h1>
+            <div class="subtitle">Computer Science & Engineering Student</div>
+            
+            <!-- Contact Information Row -->
+            <div class="contact-pill-box">
+                <div class="contact-pill">📞 +91 915010 7491</div>
+                <div class="contact-pill">✉️ shadayaeutacia@gmail.com</div>
+                <div class="contact-pill">📍 Coimbatore, India</div>
+                <div class="contact-pill">🔗 <a href="www.linkedin.com/in/
+eutacia-shadaya-787bb4379
+" target="_blank">LinkedIn Profile</a></div>
+            </div>
+
+            <!-- Professional Summary / Career Objective -->
+            <div class="summary-box">
+                <p style="color: var(--text-main); font-size: 0.95rem;">
+                    Driven and analytical Computer Science and Engineering student with an active focus on advanced computing systems and emergent Quantum Computing paradigms. Adept at leveraging version control frameworks and analytical programming languages to craft modern, technical architecture. Committed to creating high-impact engineering products aligned with systemic global sustainability goals.
+                </p>
+            </div>
+        </div>
+
+        <!-- Relative Profile Image Container -->
+        <div class="hero-image">
+            <div class="profile-pic-frame">
+                <img src="C:\Users\eutac\Documents\GitHub\shadaya-eutacia.github.io\my prof pic.png" alt="Eutacia Shadaya Portrait">
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>🎓 Education</h2>
+        <p class="section-desc">Academic background, engineering qualifications, and graduation timeline:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>B.E. Computer Science and Engineering</h3>
+                <div class="card-meta">KPR Institute of Engineering and Technology | Expected Graduation: 2029</div>
+                <ul class="bullet-list">
+                    <li>Actively tracking data structures, core algorithms, and software layouts.</li>
+                    <li>Maintaining top-tier academic standing and engineering lab profiles.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience">
+        <h2>💼 Work Experience</h2>
+        <p class="section-desc">Professional background, core internships, and employment timelines:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Student Researcher / Engineer</h3>
+                <div class="card-meta">Engineering Lab Node | Dates of Employment / Ongoing</div>
+                <ul class="bullet-list">
+                    <li>Developing standalone logical frameworks using system tools.</li>
+                    <li>Collaborating within engineering environments to streamline repository setups.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (Technical & Soft Skills) -->
+    <section id="skills">
+        <h2>🛠️ Skills Toolkit</h2>
+        <p class="section-desc">A breakdown of structural core technologies and relational team dynamics:</p>
+        
+        <div class="skills-wrapper">
+            <div class="skills-title">Technical Skills</div>
+            <div class="skills-flex">
+                <div class="skill-badge">Python</div>
+                <div class="skill-badge">Data Structures & Algorithms</div>
+                <div class="skill-badge">Git & GitHub</div>
+                <div class="skill-badge">HTML5 / CSS3</div>
+                <div class="skill-badge">JavaScript UI Controls</div>
+                <div class="skill-badge">Quantum Information Logic</div>
+<div class="skill-badge">C Programming</div>
+<div class="skill-badge">Power BI Software</div>
+<div class="skill-badge">Tableau Software</div>
+            </div>
+        </div>
+
+        <div class="skills-wrapper">
+            <div class="skills-title">Soft Skills</div>
+            <div class="skills-flex">
+                <div class="skill-badge">Analytical Problem Solving</div>
+                <div class="skill-badge">Technical Communication</div>
+                <div class="skill-badge">Team Leadership & Collaboration</div>
+                <div class="skill-badge">Adaptive Learning Capacity</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>💻 Engineering Projects</h2>
+        <p class="section-desc">Notable codebases, application developments, and real-world system impacts:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>📡 Learning Quantum Computing Repository</h3>
+                <div class="card-meta">Technologies Used: Git, Markdown Architecture</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A central digital binder created to map and log fundamental concepts of quantum information processing, workflows, and algorithmic gates.</p>
+                <ul class="bullet-list">
+                    <li>Result: Successfully optimized personal developmental track across a 3-year timeline.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications and Training Section -->
+    <section id="credentials">
+        <h2>📜 Certifications & Training</h2>
+        <p class="section-desc">Technical credentials and extra course validation tracking:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Technical Training Blueprint</h3>
+                <div class="card-meta">Issuing Org: KPR Institute | Date: [Editable Slot]</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Course track details covering operational system architectures and computing paradigms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements and Awards Section -->
+    <section id="achievements">
+        <h2>🏆 Achievements & Awards</h2>
+        <p class="section-desc">Academic recognitions, hackathon standings, and competitions:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Hackathon Project Distinction</h3>
+                <div class="card-meta">Target: UN Sustainable Development Solutions</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Recognized for designing highly targeted, real-world tech-savvy solutions within collaborative sprints.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteer Experience & Extracurricular Activities -->
+    <section id="volunteer">
+        <h2>🤝 Volunteer & Extra Activities</h2>
+        <p class="section-desc">Roles, community contributions, and campus organization involvement:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Technical Group Member</h3>
+                <div class="card-meta">Campus Engineering Societies</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Contributing to knowledge exchange modules, structural labs, and internal coding peer groups.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages, References Grid -->
+    <section id="misc" class="grid">
+        <div class="card">
+            <h3>🌐 Languages Spoken</h3>
+            <ul class="bullet-list">
+                <li>English — Professional Proficiency</li>
+                <li>Shona</li>
+<li>Little bit of French</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🔍 References</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Professional academic and technical references are completely available upon request.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Eutacia Shadaya. All Rights Reserved. Rendered with dark cyber grid layers.</p>
+    </footer>
+
+    <script>
+        // Automatic time-of-day greetings
+        const hour = new Date().getHours();
+        const greetingElement = document.getElementById('time-greeting');
+        if (hour < 12) greetingElement.textContent = "Good Morning ☀️";
+        else if (hour < 18) greetingElement.textContent = "Good Afternoon ☕";
+        else greetingElement.textContent = "Good Evening 🌙";
+    </script>
+</body>
+</html>
